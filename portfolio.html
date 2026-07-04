@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Doe · Senior Web Developer</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for Icons (Free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    /* ---------- CSS VARIABLES (Light & Dark) ---------- */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.08);
+      --radius: 12px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --navbar-bg: rgba(255, 255, 255, 0.8);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      --border-color: #334155;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+      --navbar-bg: rgba(15, 23, 42, 0.8);
+    }
+
+    /* ---------- RESET & BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color var(--transition), color var(--transition);
+      padding-top: 70px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- SCROLLBAR ---------- */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+    /* ---------- NAVBAR ---------- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--navbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 999;
+      padding: 0 24px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      transition: all var(--transition);
+      background: var(--bg-secondary);
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Mobile Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 4px;
+      transition: all var(--transition);
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 48px;
+      font-size: 1.1rem;
+      max-width: 600px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 50px;
+      letter-spacing: 0.3px;
+      margin-bottom: 16px;
+    }
+
+    /* ---------- HERO ---------- */
+    #hero {
+      padding: 40px 0 60px 0;
+      border-bottom: none;
+    }
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-grid h1 {
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .hero-grid h1 span {
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-grid p {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 8px 0 16px;
+    }
+    .hero-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      padding: 6px 16px 6px 12px;
+      border-radius: 50px;
+      width: fit-content;
+      border: 1px solid var(--border-color);
+    }
+    .hero-status .dot {
+      width: 10px;
+      height: 10px;
+      background: #22c55e;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- WORK EXPERIENCE ---------- */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .timeline-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+      transition: all var(--transition);
+    }
+    .timeline-item:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+    }
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .timeline-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .timeline-header .company {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .timeline-header .period {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .timeline-item ul {
+      padding-left: 20px;
+      list-style: disc;
+    }
+    .timeline-item ul li {
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+    .timeline-item ul li::marker {
+      color: var(--accent);
+    }
+
+    /* ---------- PROJECTS ---------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .project-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .project-card .desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      flex-grow: 1;
+      margin-bottom: 16px;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .project-tags span {
+      background: var(--bg-secondary);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+    .project-card .btn {
+      align-self: flex-start;
+      padding: 8px 20px;
+      font-size: 0.85rem;
+    }
+
+    /* ---------- MODAL (Case Study) ---------- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.25s ease;
+      position: relative;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-box .close-modal {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: all var(--transition);
+      margin-bottom: 16px;
+    }
+    .modal-box .close-modal:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .modal-box h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .modal-box .modal-sub {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      display: block;
+    }
+    .modal-box h4 {
+      font-weight: 700;
+      margin-top: 20px;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+    .modal-box p {
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .modal-box .highlight {
+      background: var(--bg-secondary);
+      padding: 16px 20px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      margin: 12px 0;
+      font-weight: 500;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+    footer .socials {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+    footer .socials a {
+      font-size: 1.4rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    footer .socials a:hover { color: var(--accent); }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-primary);
+        flex-direction: column;
+        padding: 30px 24px;
+        gap: 20px;
+        border-bottom: 1px solid var(--border-color);
+        display: none;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-grid h1 {
+        font-size: 2.6rem;
+      }
+      .timeline-header {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-box {
+        padding: 24px;
+        margin: 10px;
+      }
+      section {
+        padding: 60px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .container {
+        padding: 0 16px;
+      }
+    }
+
+    /* Console trick styling (hidden) */
+    .console-secret { display: none; }
+  </style>
+</head>
+<body>
+  
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="logo">JD<span style="color:var(--text-primary); -webkit-text-fill-color:var(--text-primary);">.</span></a>
+      
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#work">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="mailto:john@example.com"><i class="fas fa-paper-plane" style="margin-right:6px;"></i>Contact</a></li>
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <i class="fas fa-moon" id="themeIcon"></i>
+          </button>
+        </li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-status">
+          <span class="dot"></span> Available for opportunities
+        </div>
+        <h1>I build <span>scalable</span><br>web systems.</h1>
+        <p>3.7 years of shipping high-performance products, leading migrations, and mentoring teams. I bridge design &amp; backend with clean, maintainable code.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> View Case Studies</a>
+          <a href="#work" class="btn btn-outline"><i class="fas fa-chevron-down"></i> My Experience</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== WORK EXPERIENCE ====== -->
+  <section id="work">
+    <div class="container">
+      <span class="badge">📦 Shipping Highlights</span>
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-subtitle">Proven impact at scale, not just job duties.</p>
+
+      <div class="timeline">
+        <!-- Job 1 -->
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3><span class="company">TechCorp</span> · Senior Frontend Engineer</h3>
+            <span class="period">2022 – Present</span>
+          </div>
+          <ul>
+            <li>Led migration of 50+ legacy class components to React Hooks, reducing technical debt by 30%.</li>
+            <li>Optimized Webpack bundle splitting, reducing initial load time from 4.2s to 1.8s.</li>
+            <li>Mentored 2 junior developers and conducted 15+ code reviews per week.</li>
+          </ul>
+        </div>
+        <!-- Job 2 -->
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3><span class="company">StartupX</span> · Full-Stack Web Developer</h3>
+            <span class="period">2020 – 2022</span>
+          </div>
+          <ul>
+            <li>Built a real-time dashboard handling 10k concurrent WebSocket connections.</li>
+            <li>Introduced TypeScript to the codebase, catching 40% of potential runtime bugs pre-production.</li>
+            <li>Designed the reusable component library used across 5 product teams.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJECTS ====== -->
+  <section id="projects">
+    <div class="container">
+      <span class="badge">🚀 Case Studies</span>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">Click "View Case Study" to see the architecture, challenges, and results.</p>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Project 1 -->
+        <div class="project-card">
+          <h3>E-Commerce Checkout Overhaul</h3>
+          <p class="desc">Redesigned the checkout flow to handle 5x traffic spikes during flash sales.</p>
+          <div class="project-tags">
+            <span>Next.js</span><span>Redis</span><span>AWS</span><span>Stripe</span>
+          </div>
+          <button class="btn btn-outline" data-modal="project1"><i class="fas fa-book-open"></i> View Case Study</button>
+        </div>
+        <!-- Project 2 -->
+        <div class="project-card">
+          <h3>Internal Design System</h3>
+          <p class="desc">Built a component library used by 15+ devs to speed up feature delivery.</p>
+          <div class="project-tags">
+            <span>React</span><span>Storybook</span><span>CSS-in-JS</span><span>Vitest</span>
+          </div>
+          <button class="btn btn-outline" data-modal="project2"><i class="fas fa-book-open"></i> View Case Study</button>
+        </div>
+        <!-- Project 3 -->
+        <div class="project-card">
+          <h3>Browser Extension for Devs</h3>
+          <p class="desc">A side project helping devs debug JSON APIs directly in the browser.</p>
+          <div class="project-tags">
+            <span>Vanilla JS</span><span>Chrome API</span><span>Webpack</span>
+          </div>
+          <button class="btn btn-outline" data-modal="project3"><i class="fas fa-book-open"></i> View Case Study</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== MODAL CONTAINER ====== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box" id="modalBox">
+      <button class="close-modal" id="closeModal"><i class="fas fa-times"></i></button>
+      <div id="modalContent">
+        <!-- Dynamically filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="container">
+      <div class="socials">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+        <a href="mailto:john@example.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+      <p>&copy; 2026 John Doe. Built with <i class="fas fa-heart" style="color: var(--accent);"></i> and vanilla everything.</p>
+    </div>
+  </footer>
+
+  <!-- ====== CONSOLE TRICK ====== -->
+  <div class="console-secret">
+    Hey recruiter! If you're reading this, send me a DM and mention 'Console Ninja' 
+    for a 15% faster response time. 🥷
+  </div>
+
+  <script>
+    // ================================================================
+    // 1. THEME TOGGLE (Dark / Light)
+    // ================================================================
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const htmlTag = document.documentElement;
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    htmlTag.setAttribute('data-theme', savedTheme);
+    updateIcon(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = htmlTag.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      htmlTag.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateIcon(next);
+    });
+
+    function updateIcon(theme) {
+      if (theme === 'dark') {
+        themeIcon.className = 'fas fa-sun';
+      } else {
+        themeIcon.className = 'fas fa-moon';
+      }
+    }
+
+    // ================================================================
+    // 2. MOBILE HAMBURGER
+    // ================================================================
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ================================================================
+    // 3. CASE STUDY MODAL (Data)
+    // ================================================================
+    const modalData = {
+      project1: {
+        title: 'E-Commerce Checkout Overhaul',
+        subtitle: 'Next.js · Redis · AWS · Stripe',
+        sections: [
+          { label: 'The Problem', text: 'Checkout load time hit 4.2 seconds during peak hours, dropping conversions by 15%.' },
+          { label: 'My Role', text: 'Sole Lead Frontend Architect on the project.' },
+          { label: 'Tech Stack & Why', text: 'Chose Next.js with ISR for static product pages and Redis for caching session data to handle 5x traffic spikes.' },
+          { label: 'The Challenge', text: 'Fixed a critical race condition in the cart state that caused duplicate orders during high concurrency.' },
+          { label: 'The Result', text: 'Reduced load time to 1.1s, recovered conversion rate, and saved an estimated $50k in lost quarterly revenue.' }
+        ]
+      },
+      project2: {
+        title: 'Internal Design System',
+        subtitle: 'React · Storybook · CSS-in-JS · Vitest',
+        sections: [
+          { label: 'The Problem', text: '5 separate teams were rebuilding the same UI components, wasting 10+ dev hours weekly.' },
+          { label: 'My Role', text: 'Led the architecture and setup of the monorepo.' },
+          { label: 'Tech Stack & Why', text: 'Chose Storybook for documentation and Vitest for unit testing to enforce 95% code coverage.' },
+          { label: 'The Challenge', text: 'Ensuring accessibility (WCAG 2.1 AA) across all 40+ components while maintaining design consistency.' },
+          { label: 'The Result', text: 'Reduced UI development time by 40% across the engineering org and improved design handoff.' }
+        ]
+      },
+      project3: {
+        title: 'Browser Extension for Devs',
+        subtitle: 'Vanilla JS · Chrome API · Webpack',
+        sections: [
+          { label: 'The Problem', text: 'Copying API responses to external JSON validators was tedious and broke developer flow.' },
+          { label: 'My Role', text: 'Solo creator and maintainer of the open-source project.' },
+          { label: 'Tech Stack & Why', text: 'Used vanilla JS to keep bundle size under 10kb and Chrome APIs for seamless tab integration.' },
+          { label: 'The Challenge', text: 'Managing state across multiple tabs and ensuring the extension worked offline.' },
+          { label: 'The Result', text: 'Achieved 2,000+ weekly active users and received 15 positive GitHub stars from the community.' }
+        ]
+      }
+    };
+
+    // ================================================================
+    // 4. MODAL LOGIC
+    // ================================================================
+    const overlay = document.getElementById('modalOverlay');
+    const modalBox = document.getElementById('modalBox');
+    const modalContent = document.getElementById('modalContent');
+    const closeModalBtn = document.getElementById('closeModal');
+
+    // Open modal
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-modal');
+        const data = modalData[key];
+        if (!data) return;
+
+        let html = `<h2>${data.title}</h2><span class="modal-sub">${data.subtitle}</span>`;
+        data.sections.forEach(s => {
+          html += `<h4>${s.label}</h4><p>${s.text}</p>`;
+        });
+        // Add a highlight block for the result
+        html += `<div class="highlight">⭐ Key Takeaway: ${data.sections[data.sections.length - 1].text}</div>`;
+        
+        modalContent.innerHTML = html;
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    // Close modal functions
+    function closeModal() {
+      overlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ================================================================
+    // 5. CONSOLE TRICK
+    // ================================================================
+    const secret = document.querySelector('.console-secret')?.textContent?.trim();
+    if (secret) {
+      console.log('%c🥷 Hey Recruiter!', 'font-size: 24px; font-weight: bold; color: #2563eb;');
+      console.log(`%c${secret}`, 'font-size: 16px; background: #f1f5f9; padding: 8px; border-radius: 6px; color: #0f172a;');
+      console.log('%c👉 Send a DM and mention "Console Ninja"!', 'font-size: 14px; color: #22c55e;');
+    }
+
+    // ================================================================
+    // 6. SMOOTH SCROLL FOR ANCHOR LINKS (optional enhancement)
+    // ================================================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    console.log('✅ Portfolio loaded successfully!');
+  </script>
+</body>
+</html>
